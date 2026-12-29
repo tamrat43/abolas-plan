@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0920">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Abola's Plan">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Abola's Plan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"><div id="view"></div></div>
+<nav id="nav">
+  <button data-go="home" onclick="go('home')"><span class="i">🏠</span>መነሻ</button>
+  <button data-go="study" onclick="go('study')"><span class="i">📚</span>ጥናት</button>
+  <button data-go="schedule" onclick="go('schedule')"><span class="i">🗓️</span>ፕሮግራም</button>
+  <button data-go="profile" onclick="go('profile')"><span class="i">👤</span>ፕሮፋይል</button>
+</nav>
+<div class="toast" id="toast"></div>
+<div id="lock" class="lock">
+  <div class="lockbox">
+    <div style="font-size:2.2rem">🔒</div>
+    <h1 id="lkTitle" style="font-size:1.35rem"></h1>
+    <p id="lkSub" class="sub"></p>
+    <div id="lkPad" class="pad"></div>
+    <div id="lkQA" style="display:none;text-align:left"></div>
+    <p id="lkMsg"></p>
+    <button id="lkBtn" class="btn" style="display:none"></button>
+    <button id="lkLink" class="btn ghost sm" style="display:none;margin:12px auto 0"></button>
+    <div id="lkExtra"></div>
+  </div>
+</div>
+<div id="modalbg" class="modalbg"><div class="modal" id="modalBox"></div></div>
+<div id="sheetbg" class="sheetbg" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheetBox"></div></div>
+<input type="file" id="abJsonPick" accept="*/*" style="display:none" onchange="importContentFile(this)">
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
